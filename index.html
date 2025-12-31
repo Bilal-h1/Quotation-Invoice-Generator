@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hardware Quotation & Invoice Generator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <h2>Hardware Quotation & Invoice Generator</h2>
+  <form id="quotationForm">
+    <h3>Customer Details</h3>
+    <input type="text" placeholder="Customer Name" id="customerName" required />
+    <input type="text" placeholder="Contact Number" id="contactNumber" required />
+    <h3>Product Details</h3>
+    <div id="itemsContainer"></div>
+    <button type="button" onclick="addItem()">➕ Add Item</button>
+    <h3>Optional: Exchange Information</h3>
+    <div id="oldItemsContainer"></div>
+    <button type="button" onclick="addOldItem()">➕ Add Old Item</button>
+    <input type="number" placeholder="New Item Value" id="newValue" />
+    <button type="submit">Generate Quotation</button>
+  </form>
+  <div id="output" class="hidden">
+    <div id="quotationResult" class="doc-container"></div>
+    <button onclick="generateInvoice()">Generate Invoice</button>
+    <button onclick="printContent('quotationResult')">🖨️ Print</button>
+    <button onclick="downloadPDF('quotationResult')">📄 Download PDF</button>
+  </div>
+  <div id="invoiceOutput" class="hidden">
+    <div id="invoiceResult" class="doc-container"></div>
+    <button onclick="printContent('invoiceResult')">🖨️ Print</button>
+    <button onclick="downloadPDF('invoiceResult')">📄 Download PDF</button>
+  </div>
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
